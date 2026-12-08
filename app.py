@@ -9,6 +9,10 @@ import edge_tts
 import gradio as gr
 from google import genai
 
+import time
+import threading
+from collections import deque
+
 IN_COLAB = "COLAB_RELEASE_TAG" in os.environ
 
 # Colab: read the key from Secrets. Render: read it from an environment variable.
@@ -69,8 +73,30 @@ def get_audio_mime_type(audio_path):
     extension = Path(audio_path).suffix.lower()
     return mime_types.get(extension) or mimetypes.guess_type(audio_path)[0] or "audio/webm"
 
+# Basic demo usage limit
+REQUEST_LIMIT = 20
+TIME_WINDOW = 3600
+
+request_times = deque()
+request_lock = threading.Lock()
+
+
+def check_request_limit():
+    current_time = time.monotonic()
+
+    with request_lock:
+        while request_times and current_time - request_times[0] > TIME_WINDOW:
+            request_times.popleft()
+
+        if len(request_times) >= REQUEST_LIMIT:
+            raise ValueError(
+                "Demo usage limit reached. Please try again later."
+            )
+
+        request_times.append(current_time)
 
 def process_audio(audio_path, history):
+    check_request_limit()
     audio_bytes = Path(audio_path).read_bytes()
     if not audio_bytes:
         raise ValueError("The recording is empty.")
