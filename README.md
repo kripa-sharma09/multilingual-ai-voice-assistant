@@ -1,16 +1,24 @@
-
 # Multilingual AI Voice Assistant
 
-An AI-powered voice assistant that allows users to communicate through voice in multiple languages. It understands spoken questions, generates intelligent responses, and replies using speech.
+An AI-powered multilingual voice assistant that allows users to communicate through voice in multiple languages. It understands spoken questions, generates intelligent responses using Google Gemini, and replies with speech using Edge TTS.
+
+## Live Application
+
+**Try the application:** https://multilingual-ai-voice-assistant-o4ke.onrender.com/
+
+## Application Screenshot
+
+![Multilingual AI Voice Assistant](screenshots/multilingual-ai.png)
 
 ## Features
 
 - Voice-based interaction using a microphone
 - AI-powered responses using Google Gemini
 - Speech-to-text processing
-- Text-to-speech responses
+- Text-to-speech responses using Edge TTS
+- Multilingual conversation support
 - Conversation history
-- Simple Gradio user interface
+- Simple and interactive Gradio user interface
 
 ## Supported Languages
 
@@ -28,10 +36,13 @@ An AI-powered voice assistant that allows users to communicate through voice in 
 
 ## Technologies Used
 
-- Python
-- Google Gemini API
-- Edge TTS
-- Gradio
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Google Gemini API | AI-powered response generation |
+| Edge TTS | Text-to-speech conversion |
+| Gradio | User interface |
+| Render | Cloud deployment |
 
 ## Project Structure
 
@@ -42,7 +53,10 @@ multilingual-ai-voice-assistant/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-└── .env.example
+├── .env.example
+│
+└── screenshots/
+    └── multilingual-ai.png
 ```
 
 ## Installation and Setup
@@ -50,7 +64,7 @@ multilingual-ai-voice-assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/kripa-sharma09/multilingual-ai-voice-assistant
+git clone https://github.com/kripa-sharma09/multilingual-ai-voice-assistant.git
 cd multilingual-ai-voice-assistant
 ```
 
@@ -74,20 +88,38 @@ python app.py
 
 ## How It Works
 
-1. The user records a voice message.
-2. The audio is sent to Google Gemini for processing.
-3. Gemini generates a response in the user's language.
-4. Edge TTS converts the response into speech.
+1. The user records a voice message through the Gradio interface.
+2. The application processes the audio input using Google Gemini.
+3. Gemini generates an intelligent response in the user's language.
+4. Edge TTS converts the generated text into speech.
 5. Gradio displays the conversation and plays the audio response.
+
+## Deployment
+
+The application is deployed on **Render**, allowing users to access it through a web browser without setting up the project locally.
+
+**Live URL:** https://multilingual-ai-voice-assistant-o4ke.onrender.com/
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Integrating Google Gemini API into a Python application
+- Implementing voice-based interaction
+- Working with multilingual speech processing
+- Converting text responses into speech using Edge TTS
+- Building interactive applications using Gradio
+- Deploying Python applications on Render
+- Managing API keys securely using environment variables
 
 ## Future Improvements
 
-- Offline voice recognition
-- Local language models
-- Offline text-to-speech
-- Support for additional languages
-- Improved multilingual conversation capabilities
+- Explore fully offline voice recognition
+- Integrate locally hosted language models
+- Implement offline text-to-speech
+- Expand support for additional languages
+- Improve multilingual conversation capabilities
 
 ## Author
 
-Kripa Sharma M
+**Kripa Sharma M**
