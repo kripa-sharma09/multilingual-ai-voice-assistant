@@ -50,7 +50,7 @@ multilingual-ai-voice-assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/kripa-sharma09/multilingual-ai-voice-assistant
 cd multilingual-ai-voice-assistant
 ```
 
